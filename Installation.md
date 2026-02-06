@@ -2,16 +2,54 @@
 
 Install HyMessage in your Hytale plugin project.
 
-## Prerequisites
+## Architecture Overview
 
-- Java 21 or higher
-- Gradle or Maven build system
-- Access to GitHub Packages (for authentication)
+HyMessage is designed as a **standalone Hytale mod** that can be used independently or as a dependency for other plugins like HyLib.
 
-## Gradle (Kotlin DSL)
+### Project Structure
 
-Add the repository and dependencies to your `build.gradle.kts`:
+HyMessage follows a modular structure:
 
+```
+HyMessage/
+├── hymessage-api/          # Interfaces and Provider (API layer)
+│   ├── HyMessageApi        # Main API interface
+│   ├── HyMessageProvider   # Global access provider
+│   ├── HyMessages          # Static facade
+│   ├── MessageParser       # Parser interface
+│   └── HyMessageBuilder    # Builder interface
+│
+├── hymessage-common/       # Implementation (common layer)
+│   ├── HyMessageApiImpl    # API implementation
+│   ├── MessageParserImpl   # Parser implementation
+│   └── HyMessageBuilderImpl # Builder implementation
+│
+└── hymessage-plugin/       # Hytale plugin (runtime)
+    └── HyMessagePlugin     # Plugin initialization
+```
+
+### Deployment Model
+
+HyMessage is deployed as **Maven packages** (`hymessage-api` and `hymessage-common`), allowing other plugins to use it as a dependency without requiring the `hymessage-plugin` to be installed separately.
+
+**Key Points:**
+- `hymessage-common` contains the implementation and can be bundled with either:
+  - `hymessage-plugin` (standalone usage)
+  - `hylib-plugin` (when using HyLib)
+- If you use **HyLib**, you don't need to install the `hymessage-plugin` separately - HyLib includes `hymessage-common` and handles initialization
+- If you use **HyMessage standalone**, you need to install the `hymessage-plugin` mod
+
+## Installation Options
+
+### Option 1: Using HyMessage Standalone
+
+If you want to use HyMessage independently (without HyLib):
+
+#### Step 1: Add Dependencies
+
+Add HyMessage as a dependency to your plugin:
+
+**Gradle (Kotlin DSL)**
 ```kotlin
 repositories {
     maven {
@@ -30,10 +68,7 @@ dependencies {
 }
 ```
 
-## Gradle (Groovy)
-
-Add to your `build.gradle`:
-
+**Gradle (Groovy)**
 ```groovy
 repositories {
     maven {
@@ -52,10 +87,7 @@ dependencies {
 }
 ```
 
-## Maven
-
-Add to your `pom.xml`:
-
+**Maven**
 ```xml
 <repositories>
     <repository>
@@ -81,6 +113,64 @@ Add to your `pom.xml`:
     </dependency>
 </dependencies>
 ```
+
+#### Step 2: Install the HyMessage Plugin
+
+You need to install the `hymessage-plugin` mod in your Hytale server's mods directory. The plugin will initialize HyMessage automatically.
+
+**Note:** The `hymessage-plugin` includes `hymessage-common` and handles the initialization of `HyMessageProvider`.
+
+### Option 2: Using HyMessage via HyLib
+
+If you're using [HyLib](https://github.com/tobiasheimboeck/HyLib), HyMessage is already included as a dependency. **You don't need to install the `hymessage-plugin` separately.**
+
+HyLib includes `hymessage-common` in its plugin and initializes HyMessage automatically. Simply use HyMessage's API:
+
+```java
+import dev.spacetivity.tobi.hymessage.api.HyMessages;
+
+// HyMessage is already initialized by HyLib
+Message message = HyMessages.parse("<red>Hello!</red>");
+```
+
+**Benefits:**
+- No need to install `hymessage-plugin` separately
+- HyLib handles initialization
+- Both libraries work together seamlessly
+
+## Module Details
+
+### hymessage-api
+
+Contains:
+- `HyMessageApi` - Main API interface
+- `HyMessageProvider` - Global access provider
+- `HyMessages` - Static facade for easy access
+- `MessageParser` - Parser interface
+- `HyMessageBuilder` - Builder interface
+- `Placeholder` - Placeholder record
+
+**When to use:** Always required - this is the API your code depends on.
+
+### hymessage-common
+
+Contains:
+- `HyMessageApiImpl` - API implementation
+- `MessageParserImpl` - Parser implementation
+- `HyMessageBuilderImpl` - Builder implementation
+- `MessageParserConfig` - Internal configuration
+
+**When to use:** Required for runtime. Can be bundled with:
+- `hymessage-plugin` (standalone)
+- `hylib-plugin` (when using HyLib)
+
+### hymessage-plugin
+
+Contains:
+- `HyMessagePlugin` - Hytale plugin that initializes HyMessage
+- Includes `hymessage-common` in its JAR
+
+**When to use:** Only needed if you're using HyMessage standalone (without HyLib).
 
 ## GitHub Packages Authentication
 
@@ -132,7 +222,15 @@ After adding the dependencies, verify the installation:
 
 You should see `hymessage-api` and `hymessage-common` in the dependency tree.
 
+## Summary
+
+| Scenario | Dependencies Needed | Plugin Needed |
+|----------|-------------------|---------------|
+| **Standalone HyMessage** | `hymessage-api` + `hymessage-common` | `hymessage-plugin` |
+| **HyMessage via HyLib** | None (HyLib includes it) | `hylib-plugin` only |
+
 ## Next Steps
 
 - [Quick Start Guide](Quick-Start) - Get started with HyMessage
 - [Basic Usage](Basic-Usage) - Learn the basics
+- [Integration with HyLib](Integration-with-HyLib) - Learn about HyLib integration
