@@ -28,7 +28,6 @@ HyMessage is a **standalone Hytale mod** that can be used independently or as a 
 ## Advanced Topics
 
 - [Integration with HyLib](Integration-with-HyLib)
-- [Best Practices](Best-Practices)
 
 ## Resources
 
