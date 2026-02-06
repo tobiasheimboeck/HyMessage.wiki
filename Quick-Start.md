@@ -2,6 +2,12 @@
 
 Get started with HyMessage in minutes!
 
+## Before You Start
+
+**Important:** If you're using [HyLib](https://github.com/tobiasheimboeck/HyLib), HyMessage is already included. You don't need to install anything - just use the API directly. See [Integration with HyLib](Integration-with-HyLib) for details.
+
+If you want to use HyMessage **standalone** (without HyLib), follow the installation steps below.
+
 ## Installation
 
 ### Gradle (Kotlin DSL)
@@ -74,9 +80,9 @@ dependencies {
 
 ## Basic Usage
 
-### Initialize HyMessage
+### Initialize HyMessage (Standalone)
 
-In your plugin's `setup()` method:
+If you're using HyMessage standalone (without HyLib), you need to initialize it in your plugin's `setup()` method:
 
 ```java
 import dev.spacetivity.tobi.hymessage.api.HyMessageProvider;
@@ -89,6 +95,19 @@ protected void setup() {
     // Initialize HyMessage
     HyMessageProvider.register(new HyMessageApiImpl());
 }
+```
+
+**Note:** You also need to install the `hymessage-plugin` mod in your Hytale server's mods directory. The plugin handles initialization automatically.
+
+### Using with HyLib
+
+If you're using HyLib, HyMessage is already initialized. Just use the API:
+
+```java
+import dev.spacetivity.tobi.hymessage.api.HyMessages;
+
+// HyMessage is already initialized by HyLib
+Message message = HyMessages.parse("<red>Hello!</red>");
 ```
 
 ### Parse Messages
