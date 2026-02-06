@@ -59,14 +59,22 @@ String plain = HyMessages.strip("<red>Hello!</red>");
 
 ### Using HyLib's Localization
 
-HyLib's localization system uses HyMessage internally:
+HyLib's localization system uses HyMessage internally for parsing formatted messages:
 
 ```java
-import dev.spacetivity.tobi.hylib.hytale.api.HyMessages;
+import dev.spacetivity.tobi.hylib.hytale.api.HytaleProvider;
+import dev.spacetivity.tobi.hylib.hytale.api.localization.LocalizationService;
 import dev.spacetivity.tobi.hylib.hytale.api.localization.LangKey;
+import dev.spacetivity.tobi.hylib.hytale.api.localization.Lang;
 
-// HyLib's translate method uses HyMessage internally
-Message message = HyMessages.translate(LangKey.of("welcome.message"), lang);
+// Get LocalizationService from HyLib
+LocalizationService localizationService = HytaleProvider.getApi().getLocalizationService();
+
+// Translate messages (HyMessage is used internally for parsing)
+Message message = localizationService.translate(
+    LangKey.of("welcome.message"),
+    Lang.of("en")
+);
 ```
 
 ## Custom Parser Configuration
