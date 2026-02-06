@@ -23,5 +23,5 @@ Welcome to the HyMessage documentation! HyMessage is a powerful message formatti
 ## Resources
 
 - [Web UI](https://webui.developertobi.net) - Interactive message preview tool
-- [GitHub Repository](https://github.com/Spacetivity/HyMessage)
-- [Issue Tracker](https://github.com/Spacetivity/HyMessage/issues)
+- [GitHub Repository](https://github.com/tobiasheimboeck/HyMessage)
+- [Issue Tracker](https://github.com/tobiasheimboeck/HyMessage/issues)
