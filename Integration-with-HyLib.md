@@ -1,6 +1,6 @@
 # Integration with HyLib
 
-HyMessage is used by [HyLib](https://github.com/Spacetivity/HyLib) for its localization system.
+HyMessage is used by [HyLib](https://github.com/tobiasheimboeck/HyLib) for its localization system.
 
 ## Default Integration
 

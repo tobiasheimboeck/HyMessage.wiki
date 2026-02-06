@@ -16,7 +16,7 @@ Add the repository and dependencies to your `build.gradle.kts`:
 repositories {
     maven {
         name = "GitHubPackages"
-        url = uri("https://maven.pkg.github.com/Spacetivity/HyMessage")
+        url = uri("https://maven.pkg.github.com/tobiasheimboeck/HyMessage")
         credentials {
             username = project.findProperty("github.username") as String? ?: System.getenv("GITHUB_ACTOR")
             password = project.findProperty("github.token") as String? ?: System.getenv("GITHUB_TOKEN")
@@ -38,7 +38,7 @@ Add to your `build.gradle`:
 repositories {
     maven {
         name = "GitHubPackages"
-        url = uri("https://maven.pkg.github.com/Spacetivity/HyMessage")
+        url = uri("https://maven.pkg.github.com/tobiasheimboeck/HyMessage")
         credentials {
             username = project.findProperty("github.username") ?: System.getenv("GITHUB_ACTOR")
             password = project.findProperty("github.token") ?: System.getenv("GITHUB_TOKEN")
@@ -60,7 +60,7 @@ Add to your `pom.xml`:
 <repositories>
     <repository>
         <id>GitHubPackages</id>
-        <url>https://maven.pkg.github.com/Spacetivity/HyMessage</url>
+        <url>https://maven.pkg.github.com/tobiasheimboeck/HyMessage</url>
         <credentials>
             <username>${env.GITHUB_ACTOR}</username>
             <password>${env.GITHUB_TOKEN}</password>
