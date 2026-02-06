@@ -6,28 +6,6 @@ Install HyMessage in your Hytale plugin project.
 
 HyMessage is designed as a **standalone Hytale mod** that can be used independently or as a dependency for other plugins like HyLib.
 
-### Project Structure
-
-HyMessage follows a modular structure:
-
-```
-HyMessage/
-├── hymessage-api/          # Interfaces and Provider (API layer)
-│   ├── HyMessageApi        # Main API interface
-│   ├── HyMessageProvider   # Global access provider
-│   ├── HyMessages          # Static facade
-│   ├── MessageParser       # Parser interface
-│   └── HyMessageBuilder    # Builder interface
-│
-├── hymessage-common/       # Implementation (common layer)
-│   ├── HyMessageApiImpl    # API implementation
-│   ├── MessageParserImpl   # Parser implementation
-│   └── HyMessageBuilderImpl # Builder implementation
-│
-└── hymessage-plugin/       # Hytale plugin (runtime)
-    └── HyMessagePlugin     # Plugin initialization
-```
-
 ### Deployment Model
 
 HyMessage is deployed as **Maven packages** (`hymessage-api` and `hymessage-common`), allowing other plugins to use it as a dependency without requiring the `hymessage-plugin` to be installed separately.
